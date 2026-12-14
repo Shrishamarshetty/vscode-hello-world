@@ -1,25 +1,82 @@
-num1 = float(input("Enter first number: "))
+print("Welcome to Advanced Calculator")
 
-operator = input("Enter operator (+, -, *, /): ")
+history = []
 
-num2 = float(input("Enter second number: "))
+while True:
 
-if operator == "+":
-    result = num1 + num2
+    print("\nAvailable Operators:")
+    print("+  Addition")
+    print("-  Subtraction")
+    print("*  Multiplication")
+    print("/  Division")
+    print("%  Modulus")
+    print("** Power")
+    print("// Floor Division")
 
-elif operator == "-":
-    result = num1 - num2
+    print("\nType 'history' to view calculations")
+    print("Type 'exit' to stop calculator")
 
-elif operator == "*":
-    result = num1 * num2
+    choice = input("\nEnter operator: ")
 
-elif operator == "/":
-    if num2 != 0:
+    if choice == "exit":
+        print("Thank you for using Calculator!")
+        break
+
+    elif choice == "history":
+        print("\nCalculation History:")
+
+        if len(history) == 0:
+            print("No calculations yet")
+        else:
+            for calculation in history:
+                print(calculation)
+
+        continue
+
+    if choice not in ["+", "-", "*", "/", "%", "**", "//"]:
+        print("Invalid operator!")
+        continue
+
+    try:
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+
+    except ValueError:
+        print("Please enter valid numbers!")
+        continue
+
+    if choice == "+":
+        result = num1 + num2
+
+    elif choice == "-":
+        result = num1 - num2
+
+    elif choice == "*":
+        result = num1 * num2
+
+    elif choice == "/":
+        if num2 == 0:
+            print("Cannot divide by zero!")
+            continue
         result = num1 / num2
-    else:
-        result = "Cannot divide by zero"
 
-else:
-    result = "Invalid operator"
+    elif choice == "%":
+        if num2 == 0:
+            print("Cannot divide by zero!")
+            continue
+        result = num1 % num2
 
-print("Result:", result)
+    elif choice == "**":
+        result = num1 ** num2
+
+    elif choice == "//":
+        if num2 == 0:
+            print("Cannot divide by zero!")
+            continue
+        result = num1 // num2
+
+    print("Result:", result)
+
+    calculation = f"{num1} {choice} {num2} = {result}"
+
+    history.append(calculation)
