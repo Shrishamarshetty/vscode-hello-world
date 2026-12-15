@@ -1,8 +1,9 @@
+#calculator code 
 import math
 
 num1 = float(input("Enter first number: "))
 
-operator = input("Enter operator (+, -, *, /, sqrt): ")
+operator = input("Enter operator (+, -, *, /, sqrt, %): ")
 
 if operator == "sqrt":
     if num1 >= 0:
@@ -27,6 +28,9 @@ else:
             result = num1 / num2
         else:
             result = "Cannot divide by zero"
+
+    elif operator == "%":
+        result = (num1 / 100) * num2
 
     else:
         result = "Invalid operator"
